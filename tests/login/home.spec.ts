@@ -128,8 +128,13 @@ test("Validate cart items", async ({page}) => {
     await page.locator('a.action__submit').click();
     console.log("Email text: " + emailText);
 
-    await page.pause();
+    await expect(page).toHaveURL(/dashboard\/thanks/);
+    await expect(page.locator('.hero-primary')).toHaveText(' Thankyou for the order. ');
+
+    //await page.pause();
   })
+
+   
 
 
 
